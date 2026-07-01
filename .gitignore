@@ -1,0 +1,21 @@
+# Never commit secrets or local creds
+.env
+.env.*
+secrets/
+*credentials*.json
+*service-account*.json
+
+# Claude Code local overrides
+.claude/settings.local.json
+
+# Cloud CLI artifacts
+.terraform/
+*.tfstate
+*.tfstate.backup
+
+node_modules/
+__pycache__/
+
+# macOS / IDE junk
+.DS_Store
+.idea/

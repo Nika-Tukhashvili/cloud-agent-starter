@@ -1,0 +1,48 @@
+{
+  "//": "CURATED on purpose. Do not add 'every' AWS/GCP server — tool overload (>~50 tools) makes the model pick wrong. Verify package names against live docs before demoing; both clouds rev these fast.",
+
+  "mcpServers": {
+
+    "aws-docs": {
+      "//": "READ-ONLY reference. No credentials needed. Great 'before/after' demo: model guesses vs. live AWS truth.",
+      "command": "uvx",
+      "args": ["awslabs.aws-documentation-mcp-server@latest"],
+      "env": { "FASTMCP_LOG_LEVEL": "ERROR", "AWS_DOCUMENTATION_PARTITION": "aws" }
+    },
+
+    "aws-api": {
+      "//": "Hits YOUR account. Point it at a READ-ONLY profile for the demo (see CLAUDE.md rule 4).",
+      "command": "uvx",
+      "args": ["awslabs.aws-api-mcp-server@latest"],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR",
+        "AWS_PROFILE": "sandbox-readonly",
+        "AWS_REGION": "eu-central-1"
+      }
+    },
+
+    "aws-pricing": {
+      "//": "Cost/pricing lookups for the cost-check skill.",
+      "command": "uvx",
+      "args": ["awslabs.aws-pricing-mcp-server@latest"],
+      "env": { "FASTMCP_LOG_LEVEL": "ERROR" }
+    },
+
+    "context7": {
+      "//": "Indexed, version-specific docs for libraries/SDKs/IaC (Terraform, boto3, etc.). Fetched just-in-time, injected into context. Free tier works without a key; add CONTEXT7_API_KEY for higher limits.",
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"],
+      "env": {}
+    },
+
+    "gcp": {
+      "//": "Interacts with Compute Engine, Cloud Storage, BigQuery, Cloud Run, etc. via gcloud. VERIFY the exact package/connector name in Google's MCP docs — directories disagree. Prefer a TOOLSET endpoint to stay under the tool ceiling.",
+      "command": "npx",
+      "args": ["-y", "@google-cloud/gcloud-mcp"],
+      "env": {
+        "GOOGLE_APPLICATION_CREDENTIALS": "${HOME}/.config/gcloud/application_default_credentials.json",
+        "CLOUDSDK_CORE_PROJECT": "your-sandbox-project-id"
+      }
+    }
+  }
+}

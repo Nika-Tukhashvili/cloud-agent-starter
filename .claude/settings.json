@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+
+  "permissions": {
+    "defaultMode": "default",
+
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Edit(./.env)",
+      "Edit(./.env.*)",
+      "Read(./secrets/**)",
+      "Read(**/*credentials*.json)",
+      "Read(**/service-account*.json)",
+      "Read(~/.aws/credentials)",
+      "Bash(rm -rf *)",
+      "Bash(aws * delete*)",
+      "Bash(aws iam *)",
+      "Bash(gcloud * delete*)",
+      "Bash(gcloud projects delete*)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(git push --force*)"
+    ],
+
+    "ask": [
+      "Bash(aws *)",
+      "Bash(gcloud *)",
+      "Bash(terraform apply*)",
+      "Bash(git push*)",
+      "mcp__aws-api__*",
+      "mcp__gcp__*"
+    ],
+
+    "allow": [
+      "Read(./**)",
+      "Bash(aws sts get-caller-identity)",
+      "Bash(gcloud auth list)",
+      "Bash(gcloud config list)",
+      "Bash(terraform plan*)",
+      "mcp__aws-docs__*",
+      "mcp__aws-pricing__*"
+    ]
+  },
+
+  "//note": "Read auto-approved; any account-touching MCP call or aws/gcloud command must be approved (ask). IAM mutations and deletes are denied outright. Flip defaultMode to 'plan' for a no-execution analysis run, or set a managed-settings.json with 'disableBypassPermissionsMode':'disable' org-wide to kill YOLO mode."
+}
